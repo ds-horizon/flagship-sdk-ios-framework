@@ -1,9 +1,10 @@
 // swift-interface-format-version: 1.0
-// swift-compiler-version: Apple Swift version 6.0.3 effective-5.10 (swiftlang-6.0.3.1.10 clang-1600.0.30.1)
-// swift-module-flags: -target arm64-apple-ios14.0-simulator -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-bare-slash-regex -module-name FlagshipFeatureFlags
-// swift-module-flags-ignorable: -no-verify-emitted-module-interface
+// swift-compiler-version: Apple Swift version 6.2 effective-5.10 (swiftlang-6.2.0.19.9 clang-1700.3.19.1)
+// swift-module-flags: -target arm64-apple-ios14.0-simulator -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name FlagshipFeatureFlags
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.2
 import Combine
 import CoreData
+import CryptoKit
 @_exported import FlagshipFeatureFlags
 import Foundation
 import OpenFeature
@@ -13,7 +14,9 @@ import _StringProcessing
 import _SwiftConcurrencyShims
 public class CoreDataStore : FlagshipFeatureFlags.Store {
   public init()
+  #if compiler(>=5.3) && $NonescapableTypes
   public func getFeatureFlagRulesConfig(for key: Swift.String) -> [Swift.String : Any]?
+  #endif
   public func setFeatureFlagRulesConfig(_ configuration: [Swift.String : Any])
   public func clearFeatureFlagRulesConfig()
   @objc deinit
@@ -25,12 +28,18 @@ public class CoreDataStore : FlagshipFeatureFlags.Store {
   }
   public func saveContext()
   public func clearAllData()
+  #if compiler(>=5.3) && $NonescapableTypes
   public func fetchEntity(for key: Swift.String) -> FlagshipFeatureFlags.FeatureFlagEntity?
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   public func createOrUpdateEntity(for key: Swift.String, jsonData: Foundation.Data) -> FlagshipFeatureFlags.FeatureFlagEntity?
+  #endif
   @objc deinit
 }
 public protocol EvaluationProtocol {
-  func evaluateFlag<T>(key: Swift.String, feature: [Swift.String : Any], userHash: Swift.Int, context: [Swift.String : OpenFeature.Value]?, defaultValue: T) -> T
+  #if compiler(>=5.3) && $NonescapableTypes
+  func evaluateFlag<T>(key: Swift.String, feature: [Swift.String : Any], userHash: Swift.Int, targetingKey: Swift.String?, context: [Swift.String : OpenFeature.Value]?, defaultValue: T) -> T
+  #endif
 }
 public struct FlagshipEvaluationContext {
   public let key: Swift.String
@@ -38,33 +47,43 @@ public struct FlagshipEvaluationContext {
   public let userHash: Swift.Int
   public let context: [Swift.String : OpenFeature.Value]?
   public let defaultValue: Any
+  #if compiler(>=5.3) && $NonescapableTypes
   public init(key: Swift.String, feature: [Swift.String : Any], userHash: Swift.Int, context: [Swift.String : OpenFeature.Value]?, defaultValue: Any)
+  #endif
 }
 final public class FeatureAllocationEvaluator {
   public init()
-  final public func evaluateFeatureAllocation<T>(feature: [Swift.String : Any], userHash: Swift.Int, context: [Swift.String : OpenFeature.Value]?, defaultValue: T) -> T
-  final public func evaluateDefaultRule<T>(feature: [Swift.String : Any], userHash: Swift.Int, defaultValue: T) -> T
+  #if compiler(>=5.3) && $NonescapableTypes
+  final public func evaluateFeatureAllocation<T>(key: Swift.String, feature: [Swift.String : Any], userHash: Swift.Int, targetingKey: Swift.String?, context: [Swift.String : OpenFeature.Value]?, defaultValue: T) -> T
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  final public func evaluateDefaultRule<T>(key: Swift.String, feature: [Swift.String : Any], userHash: Swift.Int, targetingKey: Swift.String?, context: [Swift.String : OpenFeature.Value]?, defaultValue: T) -> T
+  #endif
   @objc deinit
 }
-@_inheritsConvenienceInitializers @objc(FeatureFlagEntity) public class FeatureFlagEntity : CoreData.NSManagedObject {
-  @objc override dynamic public init(entity: CoreData.NSEntityDescription, insertInto context: CoreData.NSManagedObjectContext?)
+@_inheritsConvenienceInitializers @objc(FeatureFlagEntity) nonisolated public class FeatureFlagEntity : CoreData.NSManagedObject {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc override nonisolated dynamic public init(entity: CoreData.NSEntityDescription, insertInto context: CoreData.NSManagedObjectContext?)
+  #endif
   @objc deinit
 }
 extension FlagshipFeatureFlags.FeatureFlagEntity {
   @nonobjc public class func fetchRequest() -> CoreData.NSFetchRequest<FlagshipFeatureFlags.FeatureFlagEntity>
-  @objc @NSManaged dynamic public var key: Swift.String {
+  @objc @NSManaged nonisolated dynamic public var key: Swift.String {
     @objc get
     @objc set
   }
-  @objc @NSManaged dynamic public var jsonData: Foundation.Data? {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc @NSManaged nonisolated dynamic public var jsonData: Foundation.Data? {
     @objc get
     @objc set
   }
-  @objc @NSManaged dynamic public var createdAt: Foundation.Date {
+  #endif
+  @objc @NSManaged nonisolated dynamic public var createdAt: Foundation.Date {
     @objc get
     @objc set
   }
-  @objc @NSManaged dynamic public var updatedAt: Foundation.Date {
+  @objc @NSManaged nonisolated dynamic public var updatedAt: Foundation.Date {
     @objc get
     @objc set
   }
@@ -112,7 +131,9 @@ public enum Operator : Swift.String, Swift.Codable {
   case equals
   case greaterThan
   case lessThan
+  #if compiler(>=5.3) && $NonescapableTypes
   public init?(rawValue: Swift.String)
+  #endif
   public typealias RawValue = Swift.String
   public var rawValue: Swift.String {
     get
@@ -144,35 +165,61 @@ public enum VariantValue : Swift.Codable {
 }
 final public class FlagshipEvaluationManager {
   public init(httpTransport: FlagshipFeatureFlags.HttpTransport, coreDataStore: FlagshipFeatureFlags.CoreDataStore, config: FlagshipFeatureFlags.FlagshipFeatureConfig, evaluationPlugin: any FlagshipFeatureFlags.EvaluationProtocol = FlagshipEvaluationPlugin())
+  #if compiler(>=5.3) && $NonescapableTypes
   final public func evaluateStringFlag(key: Swift.String, defaultValue: Swift.String, context: (any OpenFeature.EvaluationContext)?) -> Swift.String
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   final public func evaluateBooleanFlag(key: Swift.String, defaultValue: Swift.Bool, context: (any OpenFeature.EvaluationContext)?) -> Swift.Bool
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   final public func evaluateIntegerFlag(key: Swift.String, defaultValue: Swift.Int64, context: (any OpenFeature.EvaluationContext)?) -> Swift.Int64
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   final public func evaluateDoubleFlag(key: Swift.String, defaultValue: Swift.Double, context: (any OpenFeature.EvaluationContext)?) -> Swift.Double
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   final public func evaluateObjectFlag(key: Swift.String, defaultValue: OpenFeature.Value, context: (any OpenFeature.EvaluationContext)?) -> OpenFeature.Value
+  #endif
   final public func startPolling()
   final public func stopPolling()
+  final public func clearFlagCache()
   @objc deinit
 }
 final public class FlagshipEvaluationPlugin : FlagshipFeatureFlags.EvaluationProtocol {
   public init()
-  final public func evaluateFlag<T>(key: Swift.String, feature: [Swift.String : Any], userHash: Swift.Int, context: [Swift.String : OpenFeature.Value]?, defaultValue: T) -> T
+  #if compiler(>=5.3) && $NonescapableTypes
+  final public func evaluateFlag<T>(key: Swift.String, feature: [Swift.String : Any], userHash: Swift.Int, targetingKey: Swift.String?, context: [Swift.String : OpenFeature.Value]?, defaultValue: T) -> T
+  #endif
   @objc deinit
 }
 final public class FlagshipFeatureClient {
   public init(config: FlagshipFeatureFlags.FlagshipFeatureConfig)
+  #if compiler(>=5.3) && $NonescapableTypes
   final public func getStringEvaluation(key: Swift.String, defaultValue: Swift.String, context: (any OpenFeature.EvaluationContext)?) -> Swift.String
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   final public func getBooleanEvaluation(key: Swift.String, defaultValue: Swift.Bool, context: (any OpenFeature.EvaluationContext)?) -> Swift.Bool
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   final public func getIntegerEvaluation(key: Swift.String, defaultValue: Swift.Int64, context: (any OpenFeature.EvaluationContext)?) -> Swift.Int64
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   final public func getDoubleEvaluation(key: Swift.String, defaultValue: Swift.Double, context: (any OpenFeature.EvaluationContext)?) -> Swift.Double
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   final public func getObjectEvaluation(key: Swift.String, defaultValue: OpenFeature.Value, context: (any OpenFeature.EvaluationContext)?) -> OpenFeature.Value
+  #endif
+  final public func clearFlagCache()
   @objc deinit
 }
 @_hasMissingDesignatedInitializers final public class FlagshipFeatureConfigManager {
   public static let shared: FlagshipFeatureFlags.FlagshipFeatureConfigManager
   final public func setConfig(_ config: FlagshipFeatureFlags.FlagshipFeatureConfig)
+  #if compiler(>=5.3) && $NonescapableTypes
   final public var config: FlagshipFeatureFlags.FlagshipFeatureConfig? {
     get
   }
+  #endif
   final public var isConfigured: Swift.Bool {
     get
   }
@@ -194,21 +241,37 @@ public struct FlagshipFeatureMetadata : OpenFeature.ProviderMetadata {
   public var name: Swift.String?
 }
 final public class FlagshipOpenFeatureProvider : OpenFeature.FeatureProvider {
+  #if compiler(>=5.3) && $NonescapableTypes
   final public func observe() -> Combine.AnyPublisher<OpenFeature.ProviderEvent?, Swift.Never>
+  #endif
   final public var hooks: [any OpenFeature.Hook]
   final public var metadata: any OpenFeature.ProviderMetadata
   public init(config: FlagshipFeatureFlags.FlagshipFeatureConfig)
+  #if compiler(>=5.3) && $NonescapableTypes
   final public func initialize(initialContext: (any OpenFeature.EvaluationContext)?) async throws
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   final public func onContextSet(oldContext: (any OpenFeature.EvaluationContext)?, newContext: any OpenFeature.EvaluationContext) async throws
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   final public func getBooleanEvaluation(key: Swift.String, defaultValue: Swift.Bool, context: (any OpenFeature.EvaluationContext)?) throws -> OpenFeature.ProviderEvaluation<Swift.Bool>
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   final public func getStringEvaluation(key: Swift.String, defaultValue: Swift.String, context: (any OpenFeature.EvaluationContext)?) throws -> OpenFeature.ProviderEvaluation<Swift.String>
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   final public func getIntegerEvaluation(key: Swift.String, defaultValue: Swift.Int64, context: (any OpenFeature.EvaluationContext)?) throws -> OpenFeature.ProviderEvaluation<Swift.Int64>
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   final public func getDoubleEvaluation(key: Swift.String, defaultValue: Swift.Double, context: (any OpenFeature.EvaluationContext)?) throws -> OpenFeature.ProviderEvaluation<Swift.Double>
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   final public func getObjectEvaluation(key: Swift.String, defaultValue: OpenFeature.Value, context: (any OpenFeature.EvaluationContext)?) throws -> OpenFeature.ProviderEvaluation<OpenFeature.Value>
+  #endif
   @objc deinit
 }
 @_hasMissingDesignatedInitializers final public class HashUtility {
-  public static func generateHashForFlag(flagName: Swift.String, targetingKey: Swift.String?) -> Swift.Int
+  public static func generateHashForFlag(combinedString: Swift.String) -> Swift.Int
   @objc deinit
 }
 final public class HttpTransport : FlagshipFeatureFlags.Transport {
@@ -243,10 +306,27 @@ public class PollingManager {
   public func stop()
   @objc deinit
 }
+final public class SemverUtility {
+  public init()
+  public static func isSemver(_ version: Swift.String) -> Swift.Bool
+  public static func compareSemver(userVersion: Swift.String, expectedVersion: Swift.String) -> Swift.Int
+  @objc deinit
+}
 public protocol Store {
+  #if compiler(>=5.3) && $NonescapableTypes
   func getFeatureFlagRulesConfig(for key: Swift.String) -> [Swift.String : Any]?
+  #endif
   func setFeatureFlagRulesConfig(_ configuration: [Swift.String : Any])
   func clearFeatureFlagRulesConfig()
+}
+@_hasMissingDesignatedInitializers public class TimestampUtility {
+  #if compiler(>=5.3) && $NonescapableTypes
+  public static func getStoredTimestamp() -> Swift.Int64?
+  #endif
+  public static func storeTimestamp(_ timestamp: Swift.Int64)
+  public static func hasTimestampChanged(newTimestamp: Swift.Int64) -> Swift.Bool
+  public static func clearTimestamp()
+  @objc deinit
 }
 public protocol Transport {
   func fetchConfig() async throws -> Any
