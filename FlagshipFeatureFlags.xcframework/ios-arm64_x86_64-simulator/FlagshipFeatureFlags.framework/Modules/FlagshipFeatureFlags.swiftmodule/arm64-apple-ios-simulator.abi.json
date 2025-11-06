@@ -13,6 +13,13 @@
       },
       {
         "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "FlagshipFeatureFlags"
+      },
+      {
+        "kind": "Import",
         "name": "CoreData",
         "printedName": "CoreData",
         "declKind": "Import",
@@ -440,6 +447,13 @@
         "name": "Foundation",
         "printedName": "Foundation",
         "declKind": "Import",
+        "moduleName": "FlagshipFeatureFlags"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
         "moduleName": "FlagshipFeatureFlags",
         "declAttributes": [
           "RawDocComment"
@@ -460,7 +474,7 @@
           {
             "kind": "Function",
             "name": "evaluateFlag",
-            "printedName": "evaluateFlag(key:feature:userHash:targetingKey:context:defaultValue:)",
+            "printedName": "evaluateFlag(key:feature:userHash:targetingKey:context:contextFields:defaultValue:)",
             "children": [
               {
                 "kind": "TypeNominal",
@@ -542,13 +556,46 @@
               },
               {
                 "kind": "TypeNominal",
+                "name": "Dictionary",
+                "printedName": "[Swift.String : [Swift.String : Any]]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Dictionary",
+                    "printedName": "[Swift.String : Any]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProtocolComposition",
+                        "printedName": "Any"
+                      }
+                    ],
+                    "usr": "s:SD"
+                  }
+                ],
+                "usr": "s:SD"
+              },
+              {
+                "kind": "TypeNominal",
                 "name": "GenericTypeParam",
                 "printedName": "τ_1_0"
               }
             ],
             "declKind": "Func",
-            "usr": "s:20FlagshipFeatureFlags18EvaluationProtocolP12evaluateFlag3key7feature8userHash12targetingKey7context12defaultValueqd__SS_SDySSypGSiSSSgSDySS04OpenB00P0OGSgqd__tlF",
-            "mangledName": "$s20FlagshipFeatureFlags18EvaluationProtocolP12evaluateFlag3key7feature8userHash12targetingKey7context12defaultValueqd__SS_SDySSypGSiSSSgSDySS04OpenB00P0OGSgqd__tlF",
+            "usr": "s:20FlagshipFeatureFlags18EvaluationProtocolP12evaluateFlag3key7feature8userHash12targetingKey7context0N6Fields12defaultValueqd__SS_SDySSypGSiSSSgSDySS04OpenB00Q0OGSgSDySSALGqd__tlF",
+            "mangledName": "$s20FlagshipFeatureFlags18EvaluationProtocolP12evaluateFlag3key7feature8userHash12targetingKey7context0N6Fields12defaultValueqd__SS_SDySSypGSiSSSgSDySS04OpenB00Q0OGSgSDySSALGqd__tlF",
             "moduleName": "FlagshipFeatureFlags",
             "genericSig": "<τ_0_0, τ_1_0 where τ_0_0 : FlagshipFeatureFlags.EvaluationProtocol>",
             "sugared_genericSig": "<Self, T where Self : FlagshipFeatureFlags.EvaluationProtocol>",
@@ -1031,7 +1078,7 @@
           {
             "kind": "Function",
             "name": "evaluateFeatureAllocation",
-            "printedName": "evaluateFeatureAllocation(key:feature:userHash:targetingKey:context:defaultValue:)",
+            "printedName": "evaluateFeatureAllocation(key:feature:userHash:targetingKey:context:contextFields:defaultValue:)",
             "children": [
               {
                 "kind": "TypeNominal",
@@ -1113,13 +1160,46 @@
               },
               {
                 "kind": "TypeNominal",
+                "name": "Dictionary",
+                "printedName": "[Swift.String : [Swift.String : Any]]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Dictionary",
+                    "printedName": "[Swift.String : Any]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProtocolComposition",
+                        "printedName": "Any"
+                      }
+                    ],
+                    "usr": "s:SD"
+                  }
+                ],
+                "usr": "s:SD"
+              },
+              {
+                "kind": "TypeNominal",
                 "name": "GenericTypeParam",
                 "printedName": "τ_0_0"
               }
             ],
             "declKind": "Func",
-            "usr": "s:20FlagshipFeatureFlags0B19AllocationEvaluatorC08evaluatebD03key7feature8userHash12targetingKey7context12defaultValuexSS_SDySSypGSiSSSgSDySS04OpenB00O0OGSgxtlF",
-            "mangledName": "$s20FlagshipFeatureFlags0B19AllocationEvaluatorC08evaluatebD03key7feature8userHash12targetingKey7context12defaultValuexSS_SDySSypGSiSSSgSDySS04OpenB00O0OGSgxtlF",
+            "usr": "s:20FlagshipFeatureFlags0B19AllocationEvaluatorC08evaluatebD03key7feature8userHash12targetingKey7context0M6Fields12defaultValuexSS_SDySSypGSiSSSgSDySS04OpenB00P0OGSgSDySSALGxtlF",
+            "mangledName": "$s20FlagshipFeatureFlags0B19AllocationEvaluatorC08evaluatebD03key7feature8userHash12targetingKey7context0M6Fields12defaultValuexSS_SDySSypGSiSSSgSDySS04OpenB00P0OGSgSDySSALGxtlF",
             "moduleName": "FlagshipFeatureFlags",
             "genericSig": "<τ_0_0>",
             "sugared_genericSig": "<T>",
@@ -4355,10 +4435,80 @@
         "name": "Foundation",
         "printedName": "Foundation",
         "declKind": "Import",
+        "moduleName": "FlagshipFeatureFlags"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "FeatureRepository",
+        "printedName": "FeatureRepository",
+        "children": [
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "FeatureRepository",
+                "printedName": "FlagshipFeatureFlags.FeatureRepository",
+                "usr": "s:20FlagshipFeatureFlags0B10RepositoryC"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:20FlagshipFeatureFlags0B10RepositoryCACycfc",
+            "mangledName": "$s20FlagshipFeatureFlags0B10RepositoryCACycfc",
+            "moduleName": "FlagshipFeatureFlags",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "s:20FlagshipFeatureFlags0B10RepositoryC",
+        "mangledName": "$s20FlagshipFeatureFlags0B10RepositoryC",
         "moduleName": "FlagshipFeatureFlags",
         "declAttributes": [
-          "RawDocComment"
+          "Final",
+          "AccessControl"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
         ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "FlagshipFeatureFlags"
+      },
+      {
+        "kind": "Import",
+        "name": "OpenFeature",
+        "printedName": "OpenFeature",
+        "declKind": "Import",
+        "moduleName": "FlagshipFeatureFlags"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "FlagshipFeatureFlags"
       },
       {
         "kind": "Import",
@@ -4375,7 +4525,7 @@
           {
             "kind": "Constructor",
             "name": "init",
-            "printedName": "init(httpTransport:coreDataStore:config:evaluationPlugin:)",
+            "printedName": "init(httpTransport:coreDataStore:config:featureRepository:)",
             "children": [
               {
                 "kind": "TypeNominal",
@@ -4403,15 +4553,14 @@
               },
               {
                 "kind": "TypeNominal",
-                "name": "EvaluationProtocol",
-                "printedName": "any FlagshipFeatureFlags.EvaluationProtocol",
-                "hasDefaultArg": true,
-                "usr": "s:20FlagshipFeatureFlags18EvaluationProtocolP"
+                "name": "FeatureRepository",
+                "printedName": "FlagshipFeatureFlags.FeatureRepository",
+                "usr": "s:20FlagshipFeatureFlags0B10RepositoryC"
               }
             ],
             "declKind": "Constructor",
-            "usr": "s:20FlagshipFeatureFlags0A17EvaluationManagerC13httpTransport13coreDataStore6config16evaluationPluginAcA04HttpG0C_AA04CoreiJ0CAA0aB6ConfigVAA0D8Protocol_ptcfc",
-            "mangledName": "$s20FlagshipFeatureFlags0A17EvaluationManagerC13httpTransport13coreDataStore6config16evaluationPluginAcA04HttpG0C_AA04CoreiJ0CAA0aB6ConfigVAA0D8Protocol_ptcfc",
+            "usr": "s:20FlagshipFeatureFlags0A17EvaluationManagerC13httpTransport13coreDataStore6config17featureRepositoryAcA04HttpG0C_AA04CoreiJ0CAA0aB6ConfigVAA0bM0Ctcfc",
+            "mangledName": "$s20FlagshipFeatureFlags0A17EvaluationManagerC13httpTransport13coreDataStore6config17featureRepositoryAcA04HttpG0C_AA04CoreiJ0CAA0aB6ConfigVAA0bM0Ctcfc",
             "moduleName": "FlagshipFeatureFlags",
             "declAttributes": [
               "AccessControl"
@@ -4462,8 +4611,7 @@
             "moduleName": "FlagshipFeatureFlags",
             "declAttributes": [
               "Final",
-              "AccessControl",
-              "RawDocComment"
+              "AccessControl"
             ],
             "funcSelfKind": "NonMutating"
           },
@@ -4794,7 +4942,7 @@
           {
             "kind": "Function",
             "name": "evaluateFlag",
-            "printedName": "evaluateFlag(key:feature:userHash:targetingKey:context:defaultValue:)",
+            "printedName": "evaluateFlag(key:feature:userHash:targetingKey:context:contextFields:defaultValue:)",
             "children": [
               {
                 "kind": "TypeNominal",
@@ -4876,13 +5024,46 @@
               },
               {
                 "kind": "TypeNominal",
+                "name": "Dictionary",
+                "printedName": "[Swift.String : [Swift.String : Any]]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Dictionary",
+                    "printedName": "[Swift.String : Any]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProtocolComposition",
+                        "printedName": "Any"
+                      }
+                    ],
+                    "usr": "s:SD"
+                  }
+                ],
+                "usr": "s:SD"
+              },
+              {
+                "kind": "TypeNominal",
                 "name": "GenericTypeParam",
                 "printedName": "τ_0_0"
               }
             ],
             "declKind": "Func",
-            "usr": "s:20FlagshipFeatureFlags0A16EvaluationPluginC12evaluateFlag3key7feature8userHash12targetingKey7context12defaultValuexSS_SDySSypGSiSSSgSDySS04OpenB00P0OGSgxtlF",
-            "mangledName": "$s20FlagshipFeatureFlags0A16EvaluationPluginC12evaluateFlag3key7feature8userHash12targetingKey7context12defaultValuexSS_SDySSypGSiSSSgSDySS04OpenB00P0OGSgxtlF",
+            "usr": "s:20FlagshipFeatureFlags0A16EvaluationPluginC12evaluateFlag3key7feature8userHash12targetingKey7context0N6Fields12defaultValuexSS_SDySSypGSiSSSgSDySS04OpenB00Q0OGSgSDySSALGxtlF",
+            "mangledName": "$s20FlagshipFeatureFlags0A16EvaluationPluginC12evaluateFlag3key7feature8userHash12targetingKey7context0N6Fields12defaultValuexSS_SDySSypGSiSSSgSDySS04OpenB00Q0OGSgSDySSALGxtlF",
             "moduleName": "FlagshipFeatureFlags",
             "genericSig": "<τ_0_0>",
             "sugared_genericSig": "<T>",
@@ -7794,6 +7975,71 @@
               "AccessControl"
             ],
             "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "compareSemverStrings",
+            "printedName": "compareSemverStrings(userString:expectedString:comparator:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Bool?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(Swift.Int) -> Swift.Bool",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "typeAttributes": [
+                  "noescape"
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:20FlagshipFeatureFlags13SemverUtilityC07compareD7Strings10userString08expectedI010comparatorSbSgSS_SSSbSiXEtFZ",
+            "mangledName": "$s20FlagshipFeatureFlags13SemverUtilityC07compareD7Strings10userString08expectedI010comparatorSbSgSS_SSSbSiXEtFZ",
+            "moduleName": "FlagshipFeatureFlags",
+            "static": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Class",
@@ -8177,16 +8423,30 @@
   },
   "ConstValues": [
     {
-      "filePath": "\/Users\/atharva-kothawade\/Desktop\/FeatureFlagRepo\/flagship-sdk\/ios-sdk\/FlagshipFeatureFlags\/FlagshipFeatureFlags\/Classes\/Facade\/FlagshipEvaluationManager.swift",
+      "filePath": "\/Users\/atharva-kothawade\/Desktop\/FeatureFlagRepo\/flagship-sdk\/ios-sdk\/FlagshipFeatureFlags\/FlagshipFeatureFlags\/Classes\/Core\/Models\/ContextFieldTypes.swift",
+      "kind": "StringLiteral",
+      "offset": 68,
+      "length": 8,
+      "value": "\"semver\""
+    },
+    {
+      "filePath": "\/Users\/atharva-kothawade\/Desktop\/FeatureFlagRepo\/flagship-sdk\/ios-sdk\/FlagshipFeatureFlags\/FlagshipFeatureFlags\/Classes\/Pluggins\/Repository\/FeatureRepository.swift",
       "kind": "Dictionary",
-      "offset": 448,
+      "offset": 118,
       "length": 3,
       "value": "[]"
     },
     {
-      "filePath": "\/Users\/atharva-kothawade\/Desktop\/FeatureFlagRepo\/flagship-sdk\/ios-sdk\/FlagshipFeatureFlags\/FlagshipFeatureFlags\/Classes\/Facade\/FlagshipEvaluationManager.swift",
+      "filePath": "\/Users\/atharva-kothawade\/Desktop\/FeatureFlagRepo\/flagship-sdk\/ios-sdk\/FlagshipFeatureFlags\/FlagshipFeatureFlags\/Classes\/Pluggins\/Repository\/FeatureRepository.swift",
       "kind": "Dictionary",
-      "offset": 495,
+      "offset": 182,
+      "length": 3,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/Users\/atharva-kothawade\/Desktop\/FeatureFlagRepo\/flagship-sdk\/ios-sdk\/FlagshipFeatureFlags\/FlagshipFeatureFlags\/Classes\/Pluggins\/Evaluation\/FlagEvaluator.swift",
+      "kind": "Dictionary",
+      "offset": 220,
       "length": 3,
       "value": "[]"
     },

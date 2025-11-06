@@ -31,7 +31,7 @@ public class CoreDataStore : FlagshipFeatureFlags.Store {
   @objc deinit
 }
 public protocol EvaluationProtocol {
-  func evaluateFlag<T>(key: Swift.String, feature: [Swift.String : Any], userHash: Swift.Int, targetingKey: Swift.String?, context: [Swift.String : OpenFeature.Value]?, defaultValue: T) -> T
+  func evaluateFlag<T>(key: Swift.String, feature: [Swift.String : Any], userHash: Swift.Int, targetingKey: Swift.String?, context: [Swift.String : OpenFeature.Value]?, contextFields: [Swift.String : [Swift.String : Any]], defaultValue: T) -> T
 }
 public struct FlagshipEvaluationContext {
   public let key: Swift.String
@@ -43,7 +43,7 @@ public struct FlagshipEvaluationContext {
 }
 final public class FeatureAllocationEvaluator {
   public init()
-  final public func evaluateFeatureAllocation<T>(key: Swift.String, feature: [Swift.String : Any], userHash: Swift.Int, targetingKey: Swift.String?, context: [Swift.String : OpenFeature.Value]?, defaultValue: T) -> T
+  final public func evaluateFeatureAllocation<T>(key: Swift.String, feature: [Swift.String : Any], userHash: Swift.Int, targetingKey: Swift.String?, context: [Swift.String : OpenFeature.Value]?, contextFields: [Swift.String : [Swift.String : Any]], defaultValue: T) -> T
   final public func evaluateDefaultRule<T>(key: Swift.String, feature: [Swift.String : Any], userHash: Swift.Int, targetingKey: Swift.String?, context: [Swift.String : OpenFeature.Value]?, defaultValue: T) -> T
   @objc deinit
 }
@@ -143,8 +143,12 @@ public enum VariantValue : Swift.Codable {
   public init(from decoder: any Swift.Decoder) throws
   public func encode(to encoder: any Swift.Encoder) throws
 }
+final public class FeatureRepository {
+  public init()
+  @objc deinit
+}
 final public class FlagshipEvaluationManager {
-  public init(httpTransport: FlagshipFeatureFlags.HttpTransport, coreDataStore: FlagshipFeatureFlags.CoreDataStore, config: FlagshipFeatureFlags.FlagshipFeatureConfig, evaluationPlugin: any FlagshipFeatureFlags.EvaluationProtocol = FlagshipEvaluationPlugin())
+  public init(httpTransport: FlagshipFeatureFlags.HttpTransport, coreDataStore: FlagshipFeatureFlags.CoreDataStore, config: FlagshipFeatureFlags.FlagshipFeatureConfig, featureRepository: FlagshipFeatureFlags.FeatureRepository)
   final public func evaluateStringFlag(key: Swift.String, defaultValue: Swift.String, context: (any OpenFeature.EvaluationContext)?) -> Swift.String
   final public func evaluateBooleanFlag(key: Swift.String, defaultValue: Swift.Bool, context: (any OpenFeature.EvaluationContext)?) -> Swift.Bool
   final public func evaluateIntegerFlag(key: Swift.String, defaultValue: Swift.Int64, context: (any OpenFeature.EvaluationContext)?) -> Swift.Int64
@@ -157,7 +161,7 @@ final public class FlagshipEvaluationManager {
 }
 final public class FlagshipEvaluationPlugin : FlagshipFeatureFlags.EvaluationProtocol {
   public init()
-  final public func evaluateFlag<T>(key: Swift.String, feature: [Swift.String : Any], userHash: Swift.Int, targetingKey: Swift.String?, context: [Swift.String : OpenFeature.Value]?, defaultValue: T) -> T
+  final public func evaluateFlag<T>(key: Swift.String, feature: [Swift.String : Any], userHash: Swift.Int, targetingKey: Swift.String?, context: [Swift.String : OpenFeature.Value]?, contextFields: [Swift.String : [Swift.String : Any]], defaultValue: T) -> T
   @objc deinit
 }
 final public class FlagshipFeatureClient {
@@ -250,6 +254,7 @@ final public class SemverUtility {
   public init()
   public static func isSemver(_ version: Swift.String) -> Swift.Bool
   public static func compareSemver(userVersion: Swift.String, expectedVersion: Swift.String) -> Swift.Int
+  public static func compareSemverStrings(userString: Swift.String, expectedString: Swift.String, comparator: (Swift.Int) -> Swift.Bool) -> Swift.Bool?
   @objc deinit
 }
 public protocol Store {
